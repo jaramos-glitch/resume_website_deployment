@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HyperText MarkUp Language</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Get the modal
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            var modal = document.getElementById('authModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        function openLogin() {
+            document.getElementById('authModal').style.display = 'block'
+        }
+        function registerClick(){
+            document.getElementsByClassName('slideshow-container')[0].style.background = 'block';
+        }
+    </script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a onclick="openLogin()" id="loginLink">Log in</a></li>
+      <li><a href="home">Home</a></li>
+      <li><a href="about">About</a></li>
+      <li><a href="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="header-container">
+    <h1>HTML Showcase Project</h1>
+    <p>
+      Hello! Welcome — this project is a <strong>document full of HTML samples</strong>, 
+      designed to demonstrate the power of markup in building structured, interactive, 
+      and visually appealing web pages.
+    </p>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home">
+    <article>
+      <h2>Home</h2>
+      <p>
+        <strong>HTML (HyperText Markup Language)</strong> is the standard markup language for web pages. 
+        With HTML you can create your own website, organize content, and connect pages seamlessly.
+      </p>
+
+      <!-- Showcase list -->
+      <ul>
+        <li><strong>Headings & Text:</strong> Organize content clearly.</li>
+        <li><strong>Images & Media:</strong> Add visuals to engage users.</li>
+        <li><strong>Forms:</strong> Collect user input interactively.</li>
+        <li><strong>Links & Navigation:</strong> Connect pages seamlessly.</li>
+      </ul>
+
+      <!-- Highlight box -->
+      <div class="highlight-box">
+        <h3>Why HTML Matters</h3>
+        <p>
+          Without HTML, the web would have no structure. It’s the backbone that supports CSS for styling 
+          and JavaScript for interactivity. Mastering HTML is the first step to becoming a web developer.
+        </p>
+      </div>
+
+      <!-- Visual example -->
+      <figure>
+         <div class="mySlide fade">
+      <img src="html-logo.jpg" alt="HTML Logo" class="about-photo">
+        <figcaption>The HTML5 logo — symbol of the modern web.</figcaption>
+      </figure>
+    </article>
+  </section>
+</body>
+
+<!-- Slideshow Section -->
+<body>
+ <section id="slideshow" class="container my-4">
+  <div class="dots">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+</div>
+   <h2 class="text-center mb-3">Slideshow</h2>
+    <div class="slideshow-container">
+    <!-- First Slide -->
+    <div class="mySlide fade">
+      <img src="img1.jpg" alt="First slide">
+      <div class="caption">
+        <h5>Ramos, Joey Ann</h5>
+        <p>First year college student.</p>
+      </div>
+    </div>
+
+    <!-- Second Slide -->
+    <div class="mySlide fade">
+      <img src="img2.jpg" alt="Second slide">
+    </div>
+
+    <!-- Navigation arrows -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+</section>
+</body>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail image controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlide");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) { slideIndex = 1 }
+  if (n < 1) { slideIndex = slides.length }
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  } 
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+// Auto-slide every 4 seconds
+setInterval(function() {
+  plusSlides(1);
+}, 4000);
+</script>
+
+    <!-- About Section -->
+<section id="about">
+  <article>
+    <h2>About This Website</h2>
+    <p>
+      This Website will be full of <strong>HTML Elements and Attributes Sample</strong>.
+      It is designed to showcase how different components come together to build a complete webpage.
+    </p>
+
+    <!-- Highlight box -->
+    <div class="highlight-box">
+      <h3>Our Purpose</h3>
+      <p>
+        The goal of this project is to demonstrate the versatility of HTML — from simple text formatting 
+        to interactive forms and multimedia integration. It’s a learning showcase and a creative portfolio.
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <article>
+    <h2>Contact</h2>
+    <p><strong>Email:</strong> jaramos@paterostechnologicalcollege.edu.ph</p>
+    <p><strong>Address:</strong> Pembo, Taguig City, Metro Manila, Philippines.</p>
+    <p><strong>Number:</strong> 0915 594 5129</p>
+
+    <div class="contact-card">
+      <p>
+      </p>
+    </div>
+  </article>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Owishi.</p>
+    </footer>
+
+    <!-- Modal -->
+<div id="authModal" class="modal">
+  <div class="modal-content auth-container">
+    <span class="close">&times;</span>
+
+    <!-- Login -->
+    <div id="loginBox" class="auth-box">
+      <h2>Log in</h2>
+      <form>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Log in</button>
+      </form>
+      <button id="openRegister" type="button">Register</button>
+    </div>
+      
+<!-- Register -->
+<div id="registerBox" class="auth-box" style="display:none;">
+  <h2>Create your account</h2>
+  <form>
+    <!-- Name -->
+    <label for="newName">Name:</label>
+    <input type="text" id="newName" name="newName" maxlength="50" required>
+    <small>0 / 50</small>
+
+    <!-- Email -->
+    <label for="newEmail">Email:</label>
+    <input type="email" id="newEmail" name="newEmail" required>
+
+    <!-- Date of Birth -->
+    <label>Date of Birth:</label>
+    <p class="dob-note">
+      This will not be shown publicly. Confirm your own age, even if this account is for a business,
+      a pet, or something else.
+    </p>
+
+    <div class="dob-row">
+      <select id="dobMonth" name="dobMonth" required>
+        <option value="">Month</option>
+      </select>
+      <select id="dobDay" name="dobDay" required>
+        <option value="">Day</option>
+      </select>
+      <select id="dobYear" name="dobYear" required>
+        <option value="">Year</option>
+      </select>
+    </div>
+
+    <!-- Register button below DOB -->
+    <button type="submit">Register</button>
+  </form>
+
+  <!-- Back to login -->
+  <button id="openLogin" type="button">Back to Login</button>
+</div>
+
+<script>
+  const loginBox = document.getElementById("loginBox");
+  const registerBox = document.getElementById("registerBox");
+  const modal = document.getElementById("authModal");
+  const closeBtn = document.querySelector(".close");
+
+  // Switch to Register
+  document.getElementById("openRegister").onclick = () => {
+    loginBox.style.display = "none";
+    registerBox.style.display = "block";
+  };
+
+  // Switch back to Login
+  document.getElementById("openLogin").onclick = () => {
+    registerBox.style.display = "none";
+    loginBox.style.display = "block";
+  };
+
+  // Fill DOB dropdowns dynamically
+  const months = ["January","February","March","April","May","June",
+                  "July","August","September","October","November","December"];
+  const monthSelect = document.getElementById("dobMonth");
+  months.forEach(month => {
+    let option = document.createElement("option");
+    option.value = month;
+    option.textContent = month;
+    monthSelect.appendChild(option);
+  });
+
+  const daySelect = document.getElementById("dobDay");
+  for (let day = 1; day <= 31; day++) {
+    let option = document.createElement("option");
+    option.value = day;
+    option.textContent = day;
+    daySelect.appendChild(option);
+  }
+
+  const yearSelect = document.getElementById("dobYear");
+  for (let year = 2026; year >= 1950; year--) {
+    let option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearSelect.appendChild(option);
+  }
+
+  // Close modal when clicking the "X"
+  closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+    registerBox.style.display = "none";
+    loginBox.style.display = "block"; // always reset to Login
+  });
+
+  // Close modal when clicking outside of it
+  window.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+      registerBox.style.display = "none";
+      loginBox.style.display = "block"; //  always reset to Login
+    }
+  });
+</script>
